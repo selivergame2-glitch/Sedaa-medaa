@@ -1,3 +1,4 @@
+
 #include <stddef.h>
 #include <genesis.h>
 #include <string.h>
@@ -43,7 +44,6 @@ static void clear(void)
 static void drawTitle(void)
 {
     clear();
-
     text(14, 4, "UNDERTALE");
     text(12, 6, "MEGA DRIVE");
     text(16, 9, "*");
@@ -55,10 +55,8 @@ static void drawTitle(void)
 static void drawRoom(void)
 {
     clear();
-
     text(2, 2, "THE RUINS");
     text(2, 5, "A flower waits on the path.");
-
     text(15, 9, ".-~~~~-.");
     text(15, 10, "/  o  o  \\");
     text(15, 11, "|   __   |");
@@ -86,14 +84,12 @@ static void drawIntro(void)
     shown[reveal] = 0;
 
     text(2, 19, shown);
-
     text(2, 25, "A / START: CONTINUE");
 }
 
 static void startBattle(void)
 {
     state = 2;
-
     hp = 20;
     hx = BW / 2;
     hy = BH - 2;
@@ -152,11 +148,13 @@ static void drawBattle(void)
             }
         }
 
-        if (hy == y && hx > 0 && hx < BW - 1)
-            line[hx] = '@';
-
         text(BX, BY + y, line);
     }
+
+    /* RED PLAYER */
+    VDP_setTextPalette(PAL1);
+    text(BX + hx, BY + hy, "@");
+    VDP_setTextPalette(PAL0);
 
     text(2, 22, "ARROWS: DODGE");
     text(2, 24, "B: FIGHT   A: MERCY");
@@ -254,14 +252,10 @@ int main(bool hard)
                 hy++;
 
             if ((joy & BUTTON_A) && !(prevJoy & BUTTON_A))
-            {
                 ending("You offered mercy.", "Flowey looks confused.");
-            }
 
             if ((joy & BUTTON_B) && !(prevJoy & BUTTON_B))
-            {
                 ending("You strike at Flowey!", "Petals fly everywhere.");
-            }
 
             frame++;
 
@@ -280,15 +274,11 @@ int main(bool hard)
                     if (bullets[i][0] == hx &&
                         bullets[i][1] == hy &&
                         hp > 0)
-                    {
                         hp--;
-                    }
                 }
 
                 if (hp == 0)
-                {
                     ending("Your soul needs a rest.", "Try again, human.");
-                }
             }
 
             if (state == 2)
