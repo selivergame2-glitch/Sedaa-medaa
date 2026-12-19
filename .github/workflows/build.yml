@@ -9,9 +9,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Download project
         uses: actions/checkout@v4
+
+      - name: Fix permissions
+        run: chmod -R a+rwX "$GITHUB_WORKSPACE"
 
       - name: Build ROM with SGDK
         run: |
@@ -24,4 +28,4 @@ jobs:
         with:
           name: undertale-mega-drive-rom
           path: out/rom.bin
-          if-no-files-found: Error
+          if-no-files-found: error
