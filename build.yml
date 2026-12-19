@@ -1,0 +1,23 @@
+name: Build Mega Drive ROM
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Build with SGDK 2.11
+        run: |
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/m68k" \
+            registry.gitlab.com/doragasu/docker-sgdk:v2.11
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: undertale-mega-drive-rom
+          path: out/rom.bin
+          if-no-files-found: error
