@@ -24,4 +24,4 @@ jobs:
         with:
           name: undertale-mega-drive-rom
           path: out/rom.bin
-          if-no-files-found: okay
+          if-no-files-found: Error
