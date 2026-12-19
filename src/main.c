@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <genesis.h>
 #include <string.h>
 #include <stdio.h>
