@@ -1,8 +1,8 @@
-
 #include <stddef.h>
 #include <genesis.h>
 #include <string.h>
 #include <stdio.h>
+#include "resources.h"
 
 #define W 40
 #define BX 10
@@ -151,7 +151,6 @@ static void drawBattle(void)
         text(BX, BY + y, line);
     }
 
-    /* RED PLAYER */
     VDP_setTextPalette(PAL1);
     text(BX + hx, BY + hy, "@");
     VDP_setTextPalette(PAL0);
@@ -177,6 +176,10 @@ int main(bool hard)
 
     VDP_setScreenWidth320();
     VDP_setTextPlane(BG_A);
+
+    /* RUINS MUSIC */
+    XGM_setLoopNumber(-1);
+    XGM_startPlay(&ruins_theme);
 
     drawTitle();
 
