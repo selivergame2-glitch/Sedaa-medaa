@@ -1,1 +1,1 @@
-XGM ruins_theme "music/ruins_theme.vgm" -1
+XGM ruins_theme "res/music/ruins_theme.vgm" -1
