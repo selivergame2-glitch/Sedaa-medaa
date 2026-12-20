@@ -50,6 +50,11 @@ static void drawTitle(void)
     text(7, 13, "A fan-made adventure");
     text(10, 19, "PRESS START");
     text(5, 24, "ARROWS MOVE  A MERCY  B FIGHT");
+
+    if (XGM_isPlaying())
+        text(10, 28, "MUSIC: PLAYING");
+    else
+        text(10, 28, "MUSIC: STOPPED");
 }
 
 static void drawRoom(void)
